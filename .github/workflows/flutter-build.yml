@@ -1342,8 +1342,8 @@ jobs:
   build-rustdesk-android:
     needs: [generate-bridge]
     name: build rustdesk android apk ${{ matrix.job.target }}
-    runs-on: ${{ matrix.job.os }}
     if: false
+    runs-on: ${{ matrix.job.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -1857,8 +1857,8 @@ jobs:
   build-rustdesk-linux:
     needs: [generate-bridge]
     name: build rustdesk linux ${{ matrix.job.target }}
-    runs-on: ${{ matrix.job.on }}
     if: false
+    runs-on: ${{ matrix.job.on }}
     strategy:
       fail-fast: false
       matrix:
@@ -2335,19 +2335,6 @@ jobs:
           files: |
             res/rustdesk-${{ env.VERSION }}*.zst
 
-  # Same build as build-rustdesk-linux x86_64 -- same vcpkg/ffmpeg, same ubuntu18.04 container, same
-  # rust and flutter -- only with the drm feature on, so it ships as the separate
-  # rustdesk-unattended-wayland deb. libdrmtap is built on the runner because bionic's meson is too
-  # old for it. A separate job rather than a matrix entry of build-rustdesk-linux: appimage and
-  # flatpak need that job, and a failure here must not skip them.
-  build-rustdesk-linux-drm:
-  # Same build as build-rustdesk-linux x86_64 -- same vcpkg/ffmpeg, same ubuntu18.04 container, same
-  # rust and flutter -- only with the drm feature on, so it ships as the separate
-  # rustdesk-unattended-wayland deb. libdrmtap is built on the runner because bionic's meson is too
-  # old for it. A separate job rather than a matrix entry of build-rustdesk-linux: appimage and
-  # flatpak need that job, and a failure here must not skip them.
-  build-rustdesk-linux-drm:
-    if: false
   # Cross-built on x86_64 against Ubuntu 24.04's riscv64 ports archive, with Flutter 3.44 (the
   # Windows/macOS arm64 source patches, lock diff and bridge) and rustdesk-org's riscv64 engine.
   # vcpkg has no riscv64 support here, so libvpx and libaom are built from the sources and versions
@@ -2357,7 +2344,7 @@ jobs:
   # the drm backend and libdrmtap, off until allow-drm-capture is on.
   # Built only when uploading (nightly, tags), as build-rustdesk-linux builds aarch64.
   build-rustdesk-linux-riscv64:
-    if: ${{ inputs.upload-artifact }}
+    if: false
     needs: [generate-bridge]
     name: build rustdesk linux riscv64
     runs-on: ubuntu-24.04
